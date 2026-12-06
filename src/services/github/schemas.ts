@@ -1,12 +1,17 @@
 import { z } from 'zod';
 
+const yearParamSchema = z.coerce
+  .number()
+  .int()
+  .min(2008)
+  .max(2100)
+  .refine((val) => val <= new Date().getUTCFullYear() + 1, {
+    message: 'Year cannot be more than one year in the future.',
+  })
+  .optional();
+
 export const statsQuerySchema = z.object({
-  year: z.coerce
-    .number()
-    .int()
-    .min(2008)
-    .max(new Date().getUTCFullYear() + 1)
-    .optional(),
+  year: yearParamSchema,
   includePrivate: z
     .union([z.boolean(), z.string()])
     .transform((val) => val === true || val === 'true' || val === '1')
@@ -21,12 +26,7 @@ export const statsQuerySchema = z.object({
 
 export const svgQuerySchema = z.object({
   theme: z.enum(['dark', 'light']).default('dark'),
-  year: z.coerce
-    .number()
-    .int()
-    .min(2008)
-    .max(new Date().getUTCFullYear() + 1)
-    .optional(),
+  year: yearParamSchema,
   compact: z
     .union([z.boolean(), z.string()])
     .transform((val) => val === true || val === 'true' || val === '1')

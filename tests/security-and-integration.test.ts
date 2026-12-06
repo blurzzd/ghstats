@@ -59,11 +59,13 @@ describe('Zod request validation schemas', () => {
       includePrivate: true,
       refresh: false,
     });
-    expect(svgQuerySchema.parse({ theme: 'light', compact: '1' })).toEqual({
+    expect(svgQuerySchema.parse({ theme: 'light', compact: '1', year: '2026' })).toEqual({
       theme: 'light',
+      year: 2026,
       compact: true,
       limit: 6,
     });
+    expect(statsQuerySchema.safeParse({ year: '2099' }).success).toBe(false);
     expect(
       readmePublishRequestSchema.safeParse({
         generatedMarkdown: '## Valid Markdown Block',
