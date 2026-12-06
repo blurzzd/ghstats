@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+:root {
+  --bg-canvas: #090c12;
+  --bg-surface: #111621;
+  --bg-surface-elevated: #171e2d;
+  --bg-subtle: #1d2536;
+  --border-default: #242e42;
+  --border-strong: #33415c;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-emerald: #10b981;
+  --accent-cyan: #38bdf8;
+  --accent-violet: #8b5cf6;
+  --heat-0: #161d2b;
+  --heat-1: #0e4429;
+  --heat-2: #006d32;
+  --heat-3: #26a641;
+  --heat-4: #39d353;
+}
+
+html[data-theme='light'] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-subtle: #e2e8f0;
+  --border-default: #dce3ec;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-emerald: #059669;
+  --accent-cyan: #0284c7;
+  --accent-violet: #7c3aed;
+  --heat-0: #ebedf0;
+  --heat-1: #9be9a8;
+  --heat-2: #40c463;
+  --heat-3: #30a14e;
+  --heat-4: #216e39;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.ghstats-bg-mesh {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% -10%, rgba(56, 189, 248, 0.12), transparent 60%);
+}
+
+html[data-theme='light'] .ghstats-bg-mesh {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% -10%, rgba(14, 165, 233, 0.08), transparent 60%);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 0.9rem;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* GitHub-accurate README Live Preview styling */
+.gh-markdown-preview {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+
+.gh-markdown-preview[data-md-theme='dark'] {
+  background-color: #0d1117;
+  color: #e6edf3;
+  --md-border: #30363d;
+  --md-muted: #8b949e;
+  --md-surface: #161b22;
+  --md-link: #58a6ff;
+}
+
+.gh-markdown-preview[data-md-theme='light'] {
+  background-color: #ffffff;
+  color: #1f2328;
+  --md-border: #d0d7de;
+  --md-muted: #57606a;
+  --md-surface: #f6f8fa;
+  --md-link: #0969da;
+}
+
+.gh-markdown-preview h1,
+.gh-markdown-preview h2,
+.gh-markdown-preview h3,
+.gh-markdown-preview h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+
+.gh-markdown-preview h2 {
+  font-size: 1.35rem;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--md-border);
+}
+
+.gh-markdown-preview h3 {
+  font-size: 1.1rem;
+}
+
+.gh-markdown-preview p {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.gh-markdown-preview a {
+  color: var(--md-link);
+  text-decoration: none;
+}
+
+.gh-markdown-preview a:hover {
+  text-decoration: underline;
+}
+
+.gh-markdown-preview blockquote {
+  margin: 0 0 14px 0;
+  padding: 0 1em;
+  color: var(--md-muted);
+  border-left: 0.25em solid var(--md-border);
+}
+
+.gh-markdown-preview hr {
+  height: 1px;
+  border: 0;
+  background-color: var(--md-border);
+  margin: 20px 0;
+}
+
+.gh-markdown-preview img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 2px 3px 4px 0;
+}
+
+.gh-markdown-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0 16px;
+  display: block;
+  overflow-x: auto;
+}
+
+.gh-markdown-preview th,
+.gh-markdown-preview td {
+  padding: 6px 12px;
+  border: 1px solid var(--md-border);
+}
+
+.gh-markdown-preview th {
+  font-weight: 600;
+  background-color: var(--md-surface);
+}
+
+.gh-markdown-preview tr:nth-child(2n) {
+  background-color: color-mix(in srgb, var(--md-surface) 55%, transparent);
+}
+
+.gh-markdown-preview code {
+  padding: 0.15em 0.4em;
+  font-size: 85%;
+  background-color: var(--md-surface);
+  border-radius: 6px;
+}
+
+.gh-markdown-preview pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  background-color: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.gh-markdown-preview pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}

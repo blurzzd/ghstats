@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { GHStatsApp } from '@/features/dashboard/GHStatsApp';
+import { getWorkerRuntime } from '@/services/cloudflare/env';
+
+const { secrets } = getWorkerRuntime();
+const initialSiteUrl = secrets.PUBLIC_SITE_URL?.trim() || Astro.url.origin;
+---
+
+<BaseLayout>
+  <GHStatsApp client:load initialSiteUrl={initialSiteUrl} />
+</BaseLayout>
